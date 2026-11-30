@@ -14,13 +14,6 @@ microbiome representations across species, genus, family, and order.
 3. **Reusable encoder.** Reuse a frozen encoder across tasks and train a small
    MLP for each.
 
-<details>
-<summary><b>Model framework</b></summary>
-
-[![TaxoMFM framework](docs/assets/taxomfm-framework.png)](docs/assets/taxomfm-framework.pdf)
-
-</details>
-
 ## Code overview
 
 The code covers public-data pretraining and classification of **Crohn's disease**,
@@ -40,7 +33,6 @@ The code covers public-data pretraining and classification of **Crohn's disease*
 ## Run
 
 Requires Python 3.10+, PyTorch, and R with curatedMetagenomicData.
-See [installation](docs/TRAINING.md#installation) for setup.
 
 ```bash
 python -m pip install -e '.[data,test]'
@@ -57,5 +49,3 @@ CUDA_VISIBLE_DEVICES=0 python -m taxomfm.public_pipeline \
 ```
 
 Results are saved to `runs/public_three_tasks/results.csv`.
-
-[Training guide](docs/TRAINING.md) 
