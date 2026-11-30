@@ -1,0 +1,8 @@
+model,crohn_auroc,acute_diarrhea_auroc,nafld_auroc
+MGM,0.948,0.977,0.947
+Waypoint-45M,0.936,0.973,0.935
+Pope et al.,0.953,0.986,0.963
+BiomeGPT,0.964,0.989,0.945
+GUT-FORMer,0.955,0.993,0.952
+MBEmbed,0.947,0.979,0.940
+TaxoMFM,0.979,0.996,0.986

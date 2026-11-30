@@ -1,0 +1,10 @@
+{
+  "epochs": 20,
+  "patience": 5,
+  "batch_size": 8,
+  "encoder_batch_size": 8,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "selection_metric": "auroc"
+}

@@ -1,0 +1,17 @@
+{
+  "model": {
+    "d_model": 64,
+    "z_dim": 64,
+    "n_heads": 4,
+    "n_layers": 1,
+    "dim_feedforward": 128,
+    "dropout": 0.1
+  },
+  "epochs": 2,
+  "batch_size": 8,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "mask_rate": 0.1,
+  "eps": 0.00001,
+  "seed": 42
+}
