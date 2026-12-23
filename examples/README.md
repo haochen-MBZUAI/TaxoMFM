@@ -7,8 +7,8 @@
 Train on synthetic profiles and export embeddings on CPU with Python 3.10+.
 
 ```bash
-git clone https://github.com/haochen-MBZUAI/TaxoMFM-reproduction.git
-cd TaxoMFM-reproduction
+git clone https://github.com/haochen-MBZUAI/TaxoMFM.git
+cd TaxoMFM
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch numpy scipy scikit-learn
