@@ -1,12 +1,32 @@
-# Train on public gut microbiome profiles
+# TaxoMFM examples
 
-[TaxoMFM](../README.md) · [CPU quickstart](../README.md#quickstart) · [Training configuration](../configs/public_pretrain.json) · [Prediction heads](../configs/public_heads.json)
+[TaxoMFM](../README.md) · [CPU quickstart](#quickstart) · [Training configuration](../configs/public_pretrain.json) · [Prediction heads](../configs/public_heads.json)
+
+## Quickstart
+
+Train on synthetic profiles and export embeddings on CPU with Python 3.10+.
+
+```bash
+git clone https://github.com/haochen-MBZUAI/TaxoMFM-reproduction.git
+cd TaxoMFM-reproduction
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch numpy scipy scikit-learn
+
+python -m taxomfm.demo_data --output examples/synthetic
+python -m taxomfm.pretrain --data examples/synthetic \
+  --config configs/demo.json --output runs/demo --device cpu
+python -m taxomfm.embed --data examples/synthetic \
+  --checkpoint runs/demo/best.pt --output runs/vectors --device cpu
+```
+
+## Train on public gut microbiome profiles
 
 The [pipeline](../taxomfm/public_pipeline.py) pretrains one encoder from random initialization, freezes it, and fits three binary classifiers. Each compares people with Crohn’s disease, acute diarrhea or NAFLD against healthy controls. The tasks share participant splits with pretraining. This workflow uses its own public-data splits and produces its own scores.
 
-## Prepare your environment
+### Prepare your environment
 
-Run all shell commands from the repository root. Start with the Python environment in the [quickstart](../README.md#quickstart). For the full workflow, use a CUDA-enabled PyTorch installation on a GPU that supports BF16. Install the extra Python packages and check the implementation.
+Run all shell commands from the repository root. Start with the Python environment in the [quickstart](#quickstart). For the full workflow, use a CUDA-enabled PyTorch installation on a GPU that supports BF16. Install the extra Python packages and check the implementation.
 
 ```bash
 python -m pip install pandas pytest
@@ -22,7 +42,7 @@ BiocManager::install("curatedMetagenomicData", ask = FALSE, update = FALSE)
 stopifnot(as.character(packageVersion("curatedMetagenomicData")) == "3.18.0")
 ```
 
-## Download and prepare profiles
+### Download and prepare profiles
 
 The Python downloader uses [GMHI](https://github.com/jaeyunsung/GMHI_2020) and [GMWI2](https://github.com/danielchang2002/GMWI2). The R script exports [curatedMetagenomicData](https://bioconductor.org/packages/curatedMetagenomicData/). Check the original data sources for their terms of use. The repository records [input checksums](../taxomfm/resources/source_downloads.json) and [sample IDs](../taxomfm/resources/public_samples.csv).
 
@@ -35,7 +55,7 @@ python -m taxomfm.prepare_public \
 
 Inspect `data/public_three_tasks/data_report.json` before training.
 
-## Train and evaluate
+### Train and evaluate
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -m taxomfm.public_pipeline \
@@ -48,7 +68,7 @@ Read `runs/public_three_tasks/results.csv` for the three test results. The selec
 
 ## Try classification on synthetic data
 
-After the [CPU quickstart](../README.md#quickstart), reuse its checkpoint to test a prediction head locally.
+After the [CPU quickstart](#quickstart), reuse its checkpoint to test a prediction head locally.
 
 ```bash
 python -m taxomfm.finetune --data examples/synthetic \

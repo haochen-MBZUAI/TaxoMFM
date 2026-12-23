@@ -5,8 +5,8 @@
 <p align="center">
   <strong><a href="https://arxiv.org/abs/2610.39316">arXiv 2610.39316</a></strong> &nbsp; · &nbsp;
   <a href="https://arxiv.org/pdf/2610.39316">Paper PDF</a> &nbsp; · &nbsp;
-  <a href="#quickstart">Quickstart</a> &nbsp; · &nbsp;
-  <a href="examples/README.md">Public data</a> &nbsp; · &nbsp;
+  <a href="#recovering-changes-in-the-microbial-community">Results</a> &nbsp; · &nbsp;
+  <a href="examples/README.md">Examples</a> &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
 </p>
 
@@ -16,29 +16,24 @@
   <sub>* Equal contribution</sub>
 </p>
 
-**TaxoMFM learns from the taxonomic tree of the gut microbiome.** It represents each sample at the species, genus, family and order levels. The [encoder](taxomfm/model.py) uses shared ancestry to guide attention between taxa.
+**TaxoMFM represents each gut microbiome sample as a taxonomic tree.** The [encoder](taxomfm/model.py) combines taxon identity, rank and abundance at each node. A learned attention bias distinguishes relationships such as two species sharing a genus or two genera sharing a family.
 
-During [pretraining](taxomfm/pretrain.py), TaxoMFM masks entire genera or families. The decoder reconstructs abundance at each rank and learns how a parent’s abundance is distributed among its children.
+During [pretraining](taxomfm/pretrain.py), TaxoMFM masks entire genera or families. The decoder reconstructs abundance from order down to species by predicting how each parent’s abundance splits among its children.
 
 [![TaxoMFM architecture showing taxonomy-aware attention, subtree masking and hierarchical reconstruction.](assets/architecture.png)](assets/architecture.png)
 
-## Quickstart
+## Recovering changes in the microbial community
 
-Train on synthetic profiles and export embeddings on CPU with Python 3.10+.
+We changed the total abundance of a genus or redistributed abundance among its species while keeping the total fixed. We then masked the same species in each pair of profiles and measured how accurately each model recovered the change.
 
-```bash
-git clone https://github.com/haochen-MBZUAI/TaxoMFM-reproduction.git
-cd TaxoMFM-reproduction
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install torch numpy scipy scikit-learn
+| Model | Genus abundance error ↓ | Within-genus composition error ↓ | Combined error ↓ |
+| :--- | ---: | ---: | ---: |
+| Species only | 0.736 | 0.994 | 1.730 |
+| Randomized taxonomy | 0.823 | 1.414 | 2.237 |
+| Without hierarchical composition learning | 0.722 | 1.228 | 1.950 |
+| **TaxoMFM** | **0.642** | **0.956** | **1.598** |
 
-python -m taxomfm.demo_data --output examples/synthetic
-python -m taxomfm.pretrain --data examples/synthetic \
-  --config configs/demo.json --output runs/demo --device cpu
-python -m taxomfm.embed --data examples/synthetic \
-  --checkpoint runs/demo/best.pt --output runs/vectors --device cpu
-```
+With the true taxonomic tree, TaxoMFM achieved **28.6% lower combined error** than with shuffled parent–child links and **7.6% lower error** than the species-only model ([Table 6](https://arxiv.org/pdf/2610.39316v2#page=9)).
 
 ## Citation
 
