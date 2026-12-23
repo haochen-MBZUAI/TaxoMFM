@@ -5,7 +5,7 @@
 <p align="center">
   <strong><a href="https://arxiv.org/abs/2610.39316">arXiv 2610.39316</a></strong> &nbsp; · &nbsp;
   <a href="https://arxiv.org/pdf/2610.39316">Paper PDF</a> &nbsp; · &nbsp;
-  <a href="#recovering-changes-in-the-microbial-community">Results</a> &nbsp; · &nbsp;
+  <a href="#matching-samples-across-species-vocabularies">Results</a> &nbsp; · &nbsp;
   <a href="examples/README.md">Examples</a> &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
 </p>
@@ -21,6 +21,14 @@
 During [pretraining](taxomfm/pretrain.py), TaxoMFM masks entire genera or families. The decoder reconstructs abundance from order down to species by predicting how each parent’s abundance splits among its children.
 
 [![TaxoMFM architecture showing taxonomy-aware attention, subtree masking and hierarchical reconstruction.](assets/architecture.png)](assets/architecture.png)
+
+## Matching samples across species vocabularies
+
+We represented each gut sample using both MetaPhlAn 3 and MetaPhlAn 4 species vocabularies. When a species had no match, TaxoMFM assigned its abundance to the nearest shared genus, family or order.
+
+[![Figure 4. TaxoMFM ranks first in cosine separation, Recall@1 and Recall@5, and ties with randomized taxonomy for retained abundance. Darker cells indicate higher rank within each column.](assets/cross-vocabulary.png)](assets/cross-vocabulary.png)
+
+The true and randomized trees both retained **81.44%** of the original abundance. When matching samples across vocabularies in both directions, TaxoMFM ranked the correct sample first **86.64%** of the time, compared with **1.23%** for the randomized tree ([Figure 4 and Table 8](https://arxiv.org/pdf/2610.39316v2#page=10)).
 
 ## Recovering changes in the microbial community
 
