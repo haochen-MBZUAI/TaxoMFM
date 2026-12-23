@@ -6,7 +6,6 @@
   <strong><a href="https://arxiv.org/abs/2610.39316">arXiv 2610.39316</a></strong> &nbsp; · &nbsp;
   <a href="https://arxiv.org/pdf/2610.39316">Paper PDF</a> &nbsp; · &nbsp;
   <a href="#matching-samples-across-species-vocabularies">Results</a> &nbsp; · &nbsp;
-  <a href="examples/README.md">Examples</a> &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
 </p>
 
